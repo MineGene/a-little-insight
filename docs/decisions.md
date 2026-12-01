@@ -2,6 +2,7 @@
 
 One line each, newest first.
 
+- 2026-12-01: Commits are authored as the owner, set by `/ship`, not as Claude. Why: GitHub adds a `Co-authored-by` line on squash merge for any author who is not the merger, which `attribution` settings do not stop.
 - 2026-12-01: Workers Builds deploys the site from this repo's `main`; Zaraz auto-inject, Email Obfuscation and Server-side Excludes are off. Why: each injects scripts the CSP blocks and the no-third-party-code rule forbids.
 - 2026-12-01: Site repo is public with fresh history; Reading Builder stays in its own private repo. Why: a public repo gets free rulesets, auto-merge and secret scanning, which replace the custom guards.
 - 2026-12-01: The owner approves and merges every PR; Claude never merges. Why: one approver, enforced by a ruleset on `main`.

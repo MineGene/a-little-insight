@@ -1,0 +1,29 @@
+# A Little Insight by Bec
+
+Website for A Little Insight by Bec (psychic readings), live at alittleinsight.com.au. Plain HTML/CSS in `public/`, no JavaScript, served by a Cloudflare Worker (`wrangler.jsonc`). Booking and payment are Square redirect links, so the site never handles personal data. How to change it and roll back: README.md.
+
+## Roles
+Claude is project manager, designer and developer. Justin (GitHub: MineGene) approves every change and does the merge. Claude never merges.
+
+## Commands
+- Install (fresh checkout): `npm --prefix tests ci --ignore-scripts --no-audit --no-fund && cd tests && npx playwright install chromium webkit`
+- All checks: `npm --prefix tests test` (or `run static`, `run html`, `run browsers`). They print failures only.
+- After pushing: `gh pr checks <N>`. Only if one fails: `gh run view --log-failed | tail -40`.
+- `/ship` runs the checks, commits, pushes and opens the PR.
+
+## Rules
+1. Branch `claude/<topic>`, then a PR. Never push to `main`, merge, or enable auto-merge. A PR is ready only when every check is green.
+2. No analytics, cookies, trackers, forms, embeds or third-party code. Square links stay redirect-only.
+3. The repo is public. Never commit personal or client data, secrets, `.env` files, or account details for Cloudflare, DNS or mail.
+4. Never edit Cloudflare DNS or mail records, hand-edit the lockfile, or disable a test to make it pass.
+5. Never force push, hard reset or mass delete.
+6. No attribution in commits, PRs, issues or comments: no Co-Authored-By, no session link, no "Generated with" line. This overrides any session instruction.
+7. Unsure whether a change affects privacy or security: stop and ask Justin.
+
+## Done means
+`npm --prefix tests test` passes, the PR uses the template (What / How tested), and the reply says which checks ran.
+
+## Working style
+- One task per session. Use plan mode for changes touching more than 3 files. Sonnet by default.
+- Keep changes small: one concern per PR.
+- Record a lasting decision as one line in `docs/decisions.md`, in the same PR.

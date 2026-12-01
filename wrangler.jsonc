@@ -1,0 +1,24 @@
+{
+  "name": "a-little-insight",
+  "compatibility_date": "2026-10-15",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  // The workers.dev address is off: the site is
+  // only served at alittleinsight.com.au. Set here, not in the dashboard,
+  // because every deploy applies this file.
+  "workers_dev": false,
+  // Pull requests still get their own Cloudflare preview (test site). This
+  // must be set explicitly: it otherwise follows workers_dev and would turn off.
+  "preview_urls": true,
+  // Nothing in previews differs from production.
+  "previews": {},
+  // No visitor logging: keep visitor data to the minimum, and a
+  // static site has no code to debug. Keeping this here means every deploy
+  // enforces it, whatever the dashboard says.
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false, "persist": false }
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+tests/test-results/
+tests/playwright-report/
+.DS_Store
+.env*
+
+# Wrangler's local state, including the deploy redirect file
+# (.wrangler/deploy/config.json) that would make Cloudflare's build read
+# another config
+.wrangler/
+
+# Claude Code: personal overrides
+CLAUDE.local.md
+.claude/settings.local.json

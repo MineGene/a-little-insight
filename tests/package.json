@@ -1,0 +1,20 @@
+{
+  "name": "a-little-insight-tests",
+  "private": true,
+  "type": "module",
+  "description": "Automated checks for the A Little Insight by Bec website. Not deployed.",
+  "scripts": {
+    "static": "node check-static.mjs",
+    "html": "html-validate --config .htmlvalidate.json ../public",
+    "browsers": "playwright test",
+    "test": "npm run static && npm run html && npm run browsers"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
+    "html-validate": "11.21.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

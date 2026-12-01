@@ -1,0 +1,42 @@
+name: Site checks
+
+# Runs on every pull request. The job is named "checks": the ruleset on main
+# requires it.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Install test tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Site rules (headers, privacy, links, images, wording)
+        run: npm run static
+      - name: HTML standards
+        run: npm run html
+      - name: Browsers
+        run: npx playwright install --with-deps chromium webkit
+      - name: Browser tests (Chromium, WebKit iPhone, accessibility)
+        run: npm run browsers
+        env:
+          CI: true

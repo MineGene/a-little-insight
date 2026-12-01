@@ -1,0 +1,22 @@
+# One grouped PR a month per ecosystem. New releases wait 14 days first, so a
+# compromised release is usually caught by others before it is suggested.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /tests
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    groups:
+      test-tools:
+        patterns: ["*"]

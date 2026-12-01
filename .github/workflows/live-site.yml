@@ -1,0 +1,58 @@
+name: Live site check
+
+# After each change to main, confirms it actually went live. Every Monday,
+# checks the live site, its certificate, security headers, DNS and expiry
+# dates. GitHub emails the repo owner if this fails.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/**"
+      - "wrangler.jsonc"
+      - "tests/check-live.mjs"
+  schedule:
+    - cron: "17 22 * * 0" # Monday about 8:17am AEST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-site
+  cancel-in-progress: true
+
+jobs:
+  live:
+    name: Live site is up, current and secure
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - name: Wait for Cloudflare to finish deploying this change
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Without this, the check can run before the new version is live.
+          for i in $(seq 1 40); do
+            state=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/check-runs" --jq '[.check_runs[] | select(.name|startswith("Workers Builds")) | .status + ":" + (.conclusion // "")][0] // ""')
+            case "$state" in
+              completed:success) echo "Cloudflare deploy finished"; sleep 20; exit 0;;
+              completed:*) echo "::warning title=Cloudflare build did not succeed::$state"; exit 0;;
+            esac
+            sleep 15
+          done
+          echo "::warning title=Cloudflare build still running after 10 minutes::checking anyway"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Check the live site
+        run: node tests/check-live.mjs
+        env:
+          # After a push, give Cloudflare up to 8 minutes to deploy.
+          WAIT_FOR_DEPLOY_ATTEMPTS: ${{ github.event_name == 'push' && '8' || '1' }}

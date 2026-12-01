@@ -1,0 +1,182 @@
+:root {
+  --cream: #f7eedf;
+  --cream-2: #f1e3cd;
+  --ink: #5c4330;
+  --ink-soft: #7a5f4b;
+  --copper: #9a5a38;
+  --copper-text: #8f5233;
+  --gold: #c49a5a;
+  --line: #e2cfb3;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--copper-text); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff;
+  padding: .5rem 1rem; z-index: 100;
+}
+.skip:focus { left: 0; }
+
+/* Header */
+.site-header {
+  position: -webkit-sticky; position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .9rem 1.5rem;
+  padding: .9rem clamp(1rem, 4vw, 2.5rem);
+  background: rgba(248, 238, 223, .92);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { text-decoration: none; color: var(--ink); font-size: 1.15rem; letter-spacing: .01em; white-space: nowrap; flex-shrink: 0; }
+.brand span { color: var(--copper-text); font-size: .95rem; margin-left: .25rem; }
+.site-header nav { display: flex; align-items: center; font-size: 1rem; }
+.site-header nav a + a { margin-left: 1.4rem; }
+.site-header nav a { text-decoration: none; color: var(--ink-soft); }
+.site-header nav a:hover { color: var(--ink); }
+.nav-cta { border: 1px solid var(--copper); padding: .25rem 1rem; border-radius: 999px; color: var(--copper-text) !important; }
+.nav-cta:hover { background: var(--copper); color: #fff !important; }
+@media (max-width: 520px) {
+  .brand span { display: none; }
+  .site-header { flex-wrap: wrap; }
+  .site-header nav { font-size: .95rem; }
+  .site-header nav a + a { margin-left: .9rem; }
+}
+@media (max-width: 400px) {
+  .site-header nav a:not(.nav-cta) { display: none; }
+}
+
+/* Hero */
+.hero { position: relative; overflow: hidden; min-height: 660px; display: flex; align-items: center; }
+.hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: 900px; width: clamp(900px, 62vw, 1300px); }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 63% 40%; }
+.hero-media::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background:
+    linear-gradient(0deg, var(--cream) 0%, rgba(247, 238, 223, 0) 16%),
+    linear-gradient(90deg, var(--cream) 0%, rgba(247, 238, 223, 0) 48%);
+}
+.hero-copy {
+  position: relative; z-index: 1; box-sizing: content-box; max-width: 480px;
+  padding: 3rem 1.5rem 3rem 5rem;
+  padding: 3rem 1.5rem 3rem max(5rem, calc((100vw - 1280px) / 2 + 5rem));
+}
+.hero h1 { margin: 0; font-weight: 400; font-size: 3rem; font-size: clamp(2.6rem, 5vw, 3.75rem); line-height: 1.05; }
+.hero h1 span { display: block; margin-top: .5rem; font-size: 1.8rem; font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1; color: var(--copper-text); }
+.hero .mark { margin: .9rem 0 .6rem; color: var(--gold); font-size: 1rem; line-height: 1; }
+.hero .kicker { margin: 0 0 .5rem; font-style: italic; font-size: 1.25rem; letter-spacing: .04em; }
+.hero .tagline { margin: 0 0 1.75rem; font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: var(--copper-text); line-height: 1.7; }
+@media (max-width: 860px) {
+  .hero { display: block; min-height: 0; }
+  .hero-media { position: relative; width: 100%; height: 95vw; height: min(95vw, 440px); }
+  .hero-media img { object-position: 63% 36%; }
+  .hero-media::after {
+    background: linear-gradient(0deg, var(--cream) 0%, rgba(247, 238, 223, 0) 45%);
+  }
+  .hero-copy { max-width: none; margin-top: -2.5rem; padding: 0 1.5rem 3.5rem; text-align: center; }
+}
+
+.btn {
+  display: inline-block; background: var(--copper); color: #fff; text-decoration: none;
+  padding: .85rem 2.2rem; border-radius: 999px; letter-spacing: .06em;
+  font-size: 1rem; transition: background .2s, transform .2s;
+}
+.btn:hover { background: var(--ink); color: #fff; transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--copper-text); border: 1px solid var(--copper); }
+.btn-outline:hover { background: var(--copper); color: #fff; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; margin-left: -.375rem; margin-right: -.375rem; }
+.actions .btn { margin: 0 .375rem .75rem; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+
+/* Sections */
+[id] { scroll-snap-margin-top: 4.5rem; scroll-margin-top: 4.5rem; }
+.section { padding: 4rem 1.25rem; padding: clamp(3rem, 8vw, 5.5rem) 1.25rem; }
+.alt { background: var(--cream-2); }
+.wrap { max-width: 960px; margin: 0 auto; }
+.narrow { max-width: 680px; }
+/* Section headings, and the main heading on the smaller pages (.page-title) */
+h2, h1.page-title {
+  font-weight: 400; font-size: 2rem; font-size: clamp(1.7rem, 4vw, 2.2rem); text-align: center;
+  margin: 0 0 1.5rem; color: var(--ink);
+}
+/* Decorative star: the "/ \"\"" form gives it empty alt text so screen readers skip it;
+   older Safari ignores that line and uses the plain one before it. */
+h2::after, h1.page-title::after {
+  content: "\2726"; content: "\2726" / ""; display: block; color: var(--gold); font-size: .9rem; margin-top: .4rem;
+}
+h3 { font-weight: 400; font-size: 1.3rem; margin: 0 0 .3rem; }
+p { margin: 0 0 1.1rem; }
+
+/* Readings list */
+.readings { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.reading {
+  display: grid; grid-template-columns: 1fr auto; gap: .5rem 2rem; align-items: start;
+  padding: 1.5rem 0; border-bottom: 1px solid var(--line);
+}
+.reading p { margin: 0; }
+.reading .side { text-align: right; white-space: nowrap; }
+.reading .price { font-size: 1rem; line-height: 1.5; color: var(--ink); }
+.reading .meta { font-size: 1rem; line-height: 1.5; }
+.reading .meta span { display: block; }
+@media (max-width: 560px) {
+  .reading { grid-template-columns: 1fr; }
+  .reading .side { text-align: left; white-space: normal; }
+  .reading .price, .reading .meta { display: inline; }
+  .reading .price { margin-right: .6rem; }
+  .reading .meta span { display: inline; }
+  .reading .meta span + span::before { content: "\00b7\00a0"; }
+}
+
+/* Questions */
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  cursor: pointer; list-style: none; position: relative;
+  padding: 1rem 2rem 1rem 0; font-size: 1.15rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; position: absolute; right: .25rem; top: .95rem;
+  color: var(--copper-text); font-size: 1.3rem; line-height: 1;
+}
+.faq details[open] summary::after { content: "\2212"; }
+.faq summary:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+.faq details p { padding-right: 2rem; }
+
+.meta { color: var(--copper-text); font-style: italic; }
+.readings-cta { text-align: center; margin: 2rem 0 0; }
+.note { text-align: center; color: var(--ink-soft); margin-top: 1.5rem; font-style: italic; }
+
+.cta { text-align: center; }
+.small { font-size: .95rem; color: var(--ink-soft); }
+
+/* Footer */
+.site-footer { text-align: center; padding: 2.5rem 1.25rem 3rem; border-top: 1px solid var(--line); }
+.social { display: flex; justify-content: center; }
+.social a + a { margin-left: 1.5rem; }
+
+/* Print: keep the layout simple and the header in place */
+@media print {
+  .site-header { position: static; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .skip, .site-header nav { display: none; }
+  .btn { background: none; color: var(--ink); border: 1px solid var(--ink); }
+  .section { break-inside: avoid; }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alittleinsight.com.au/sitemap.xml

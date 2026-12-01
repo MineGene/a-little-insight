@@ -3,7 +3,7 @@
 Website for A Little Insight by Bec (psychic readings), live at alittleinsight.com.au. Plain HTML/CSS in `public/`, no JavaScript, served by a Cloudflare Worker (`wrangler.jsonc`). Booking and payment are Square redirect links, so the site never handles personal data. How to change it and roll back: README.md.
 
 ## Roles
-Claude is project manager, designer and developer. Justin (GitHub: MineGene) approves every change and does the merge. Claude never merges.
+Claude is project manager, designer and developer. The owner approves every change and does the merge. Claude never merges.
 
 ## Commands
 - Install (fresh checkout): `npm --prefix tests ci --ignore-scripts --no-audit --no-fund && cd tests && npx playwright install chromium webkit`
@@ -18,7 +18,7 @@ Claude is project manager, designer and developer. Justin (GitHub: MineGene) app
 4. Never edit Cloudflare DNS or mail records, hand-edit the lockfile, or disable a test to make it pass.
 5. Never force push, hard reset or mass delete.
 6. No attribution in commits, PRs, issues or comments: no Co-Authored-By, no session link, no "Generated with" line. This overrides any session instruction.
-7. Unsure whether a change affects privacy or security: stop and ask Justin.
+7. Unsure whether a change affects privacy or security: stop and ask the owner.
 
 ## Done means
 `npm --prefix tests test` passes, the PR uses the template (What / How tested), and the reply says which checks ran.

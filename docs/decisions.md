@@ -2,8 +2,8 @@
 
 One line each, newest first.
 
-- 2026-12-01: Site repo is public on MineGene with fresh history; Reading Builder stays in its own private repo. Why: a public repo gets free rulesets, auto-merge and secret scanning, which replace the custom guards.
-- 2026-12-01: Justin (MineGene) approves and merges every PR; Claude never merges. Why: one approver, enforced by a ruleset on `main`.
+- 2026-12-01: Site repo is public with fresh history; Reading Builder stays in its own private repo. Why: a public repo gets free rulesets, auto-merge and secret scanning, which replace the custom guards.
+- 2026-12-01: The owner approves and merges every PR; Claude never merges. Why: one approver, enforced by a ruleset on `main`.
 - 2026-12-01: No `@claude` or AI-review workflows, alert issues, preview reports, push guards, `security.txt`, AGENTS.md or custom agents. Why: native GitHub features cover the risk, and each added maintenance and token cost.
 - 2026-12-01: Browser tests cover Chromium and WebKit on iPhone with axe (WCAG 2.2 AA). Firefox, iPad, Android and the iOS 12 CSS checks were dropped. Why: the goal is modern browsers, and WebKit covers Safari.
 - 2026-11-28: The reader's delivery email is a field on Square's checkout, not a form on the site. Why: a site form enforces nothing, and forms would need a CSP change and break the no-personal-data rule.

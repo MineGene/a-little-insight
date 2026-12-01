@@ -98,7 +98,7 @@ if (certDays !== null && certDays < 14) fail(`HTTPS certificate expires in ${cer
   } catch { note("Could not check DNSSEC this time."); }
 }
 
-// 4b. Email anti-spoofing records (stop scammers emailing clients "from" Bec).
+// 4b. Email anti-spoofing records (stop scammers emailing clients "from" the business).
 setServers(["8.8.8.8", "1.1.1.1"]);
 const txt = async (name) => (await resolveTxt(name).catch(() => [])).map((r) => r.join(""));
 const spf = (await txt(DOMAIN)).filter((r) => /^v=spf1\b/i.test(r));

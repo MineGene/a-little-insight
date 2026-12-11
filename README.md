@@ -25,6 +25,12 @@ Plain HTML and CSS: no JavaScript, cookies, tracking, forms or third-party code.
 - Do not edit DNS or mail records without checking first. Mail and Search Console verification records live there.
 - Never add analytics, cookies or embedded content without a privacy review: it would make the privacy page wrong.
 
+## Repo safeguards
+
+- Commits to `main` must have verified signatures (ruleset).
+- Squash commits use only the PR title, with a blank body.
+- Dependabot opens grouped PRs weekly, and CodeQL with Copilot Autofix scans every PR.
+
 ## Rolling back
 
 A failed build leaves the last good version live. To undo a bad change, revert it through a PR:

@@ -61,7 +61,7 @@ test("all images load", async ({ page }) => {
 test("main content is visible and readable", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/A Little Insight\s+by Bec/);
-  for (const name of ["About Bec", "Written Readings", "Phone Readings", "Questions", "Book a reading"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
+  for (const name of ["About Bec", "Written readings", "Phone readings", "Questions", "Book a reading"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
   // Heading must not be hidden behind the hero photo.
   const h1 = await page.getByRole("heading", { level: 1 }).boundingBox();
   expect(h1.width).toBeGreaterThan(50);

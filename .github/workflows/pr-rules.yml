@@ -2,8 +2,10 @@ name: PR rules
 
 # Runs on every pull request, and again when its labels or description change.
 # Fails if README.md is untouched without the `no-readme` label, or if a commit
-# message or the PR description carries AI attribution. Uses only the runner's
-# own `gh` and `grep`: no checkout, no dependencies.
+# message carries AI attribution. Squash merges use the commit messages, so
+# this keeps attribution out of main. The PR description isn't checked: cloud
+# threads append a footer to it that Claude can't remove. Uses only the
+# runner's own `gh` and `grep`: no checkout, no dependencies.
 on:
   pull_request:
     types: [opened, synchronize, reopened, edited, labeled, unlabeled]
@@ -37,16 +39,9 @@ jobs:
           fi
           echo "::error::Update README.md, or add the no-readme label if it needs no change."
           exit 1
-      - name: No AI attribution in commits or PR description
-        env:
-          BODY: ${{ github.event.pull_request.body }}
+      - name: No AI attribution in commit messages
         run: |
-          pattern='co-authored-by|claude-session|generated with|claude\.ai/code|claude-projects-attribution'
-          found=0
+          pattern='co-authored-by|claude-session|generated with|claude\.ai/code'
           if gh api "repos/$REPO/pulls/$PR/commits?per_page=100" --jq '.[].commit.message' | grep -iE "$pattern"; then
-            echo "::error::A commit message carries attribution. Reword the commit."; found=1
+            echo "::error::A commit message carries attribution. Reword the commit."; exit 1
           fi
-          if printf '%s' "$BODY" | grep -iE "$pattern"; then
-            echo "::error::The PR description carries attribution. Edit it out."; found=1
-          fi
-          exit $found

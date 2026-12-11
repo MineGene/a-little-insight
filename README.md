@@ -15,7 +15,7 @@ Plain HTML and CSS: no JavaScript, cookies, tracking, forms or third-party code.
 | Photos | `public/images/` (under 600 KB each, no location or camera data) |
 
 1. Work on a branch and open a pull request.
-2. The PR shows a Cloudflare preview link and the `checks` result. Merge only when `checks` is green.
+2. The PR shows a Cloudflare preview link and the `checks` and `pr-rules` results. Add the `no-readme` label if README.md needs no change. Merge only when both are green.
 3. Squash and merge. Cloudflare publishes `public/` from `main` within about a minute, and the live-site check confirms it.
 
 ## Hosting
@@ -44,4 +44,4 @@ npx playwright install chromium webkit
 npm test
 ```
 
-`checks` (PR) runs the site rules, HTML standards and browser tests (Chromium and WebKit on iPhone, with accessibility checks). `live-site` runs after each change to `main` and every Monday: the live site matches `main`, plus HTTPS, security headers, DNS and expiry dates. Decisions are in [docs/decisions.md](docs/decisions.md). Instructions for Claude are in [CLAUDE.md](CLAUDE.md).
+`checks` (PR) runs the site rules, HTML standards and browser tests (Chromium and WebKit on iPhone, with accessibility checks). `live-site` runs after each change to `main` and every Monday: the live site matches `main`, plus HTTPS, security headers, DNS and expiry dates. `pr-rules` (PR) fails if README.md is unchanged and the PR has no `no-readme` label, or if a commit message carries AI attribution. Instructions for Claude are in [.claude/CLAUDE.md](.claude/CLAUDE.md).

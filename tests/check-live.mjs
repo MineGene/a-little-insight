@@ -1,7 +1,7 @@
 // Checks the real, live website: it's up, it's serving exactly what's on main,
 // security headers are in place, and nothing is about to expire.
 // Run: node check-live.mjs   (exit code 1 if anything fails)
-import { readFileSync, appendFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveTxt, resolveCname, setServers } from "node:dns/promises";
@@ -55,10 +55,24 @@ if (body === expected) {
 }
 
 // 1c. Every sitemap address loads directly (Google rejects redirected sitemap entries).
-for (const loc of [...readFileSync(join(pub, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])) {
-  const url = loc.replace(`https://${DOMAIN}`, base);
-  const r = await get(url).catch(() => null);
-  if (!r || r.status !== 200) fail(`Sitemap address ${loc} returns ${r ? r.status : "no response"}${r && r.headers.get("location") ? ` (redirects to ${r.headers.get("location")})` : ""} instead of loading directly`);
+const sitemap = await get(`${base}/sitemap.xml`).catch(() => null);
+if (!sitemap || sitemap.status !== 200) {
+  fail(`Sitemap returns ${sitemap ? sitemap.status : "no response"} instead of 200`);
+} else {
+  const sitemapBody = await sitemap.text();
+  for (const loc of [...sitemapBody.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])) {
+    let url;
+    try {
+      const parsed = new URL(loc);
+      if (parsed.origin !== base) throw new Error("unexpected origin");
+      url = `${base}${parsed.pathname}${parsed.search}`;
+    } catch {
+      fail(`Sitemap contains invalid address ${loc}`);
+      continue;
+    }
+    const r = await get(url).catch(() => null);
+    if (!r || r.status !== 200) fail(`Sitemap address ${loc} returns ${r ? r.status : "no response"}${r && r.headers.get("location") ? ` (redirects to ${r.headers.get("location")})` : ""} instead of loading directly`);
+  }
 }
 
 // 2. Security headers match public/_headers.
@@ -129,5 +143,4 @@ if (process.env.CI) {
   for (const f of failures) console.log(`::error title=Live site problem::${f}`);
   for (const n of notes) console.log(`::notice title=Live site::${n}`);
 }
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Live site check (${host})\n\n${report}\n`);
 process.exit(failures.length ? 1 : 0);

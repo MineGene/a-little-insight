@@ -9,11 +9,11 @@ Claude is project manager, designer and developer. The owner approves every chan
 - Install (fresh checkout): `npm --prefix tests ci --ignore-scripts --no-audit --no-fund && cd tests && npx playwright install chromium webkit`
 - All checks: `npm --prefix tests test` (or `run static`, `run html`, `run browsers`). They print failures only.
 - After pushing: `gh pr checks <N>`. Only if one fails: `gh run view --log-failed | tail -40`.
-- Cloud threads can't run `gh pr` or other GraphQL commands: use `gh api` (REST), e.g. `gh api repos/{owner}/{repo}/pulls -f title=... -f head=... -f base=main -F draft=true`.
+- Cloud threads can't run `gh pr` or other GraphQL commands: use `gh api` (REST), e.g. `gh api repos/{owner}/{repo}/pulls -f title=... -f head=... -f base=main`. Open PRs as ready for review, not drafts: the `main` ruleset already blocks merging until checks pass.
 - `/ship` runs the checks, commits, pushes and opens the PR.
 
 ## Rules
-1. Branch `claude/<type>-<short-desc>`, then one PR titled `type: short description` (e.g. `fix: booking link`). Never push to `main`, merge, or enable auto-merge. A PR is ready only when every check is green.
+1. Branch `claude/<type>-<short-desc>`, then one PR titled `type: short description` (e.g. `fix: booking link`). Never push to `main`, merge, or enable auto-merge. Report the check results once CI finishes.
 2. No analytics, cookies, trackers, forms, embeds or third-party code. Square links stay redirect-only.
 3. The repo is public. Never commit personal or client data, secrets, `.env` files, or account details for Cloudflare, DNS or mail.
 4. Never edit Cloudflare DNS or mail records, hand-edit the lockfile, or disable a test to make it pass.

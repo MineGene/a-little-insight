@@ -29,6 +29,7 @@ Plain HTML and CSS: no JavaScript, cookies, tracking, forms or third-party code.
 
 - Commits to `main` must have verified signatures (ruleset).
 - Squash commits use only the PR title, with a blank body.
+- Merged branches are deleted automatically.
 - Dependabot opens grouped PRs weekly, and CodeQL with Copilot Autofix scans every PR.
 
 ## Rolling back

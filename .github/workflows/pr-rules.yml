@@ -3,8 +3,8 @@ name: PR rules
 # Runs on every pull request, and again when its labels or description change.
 # Fails if README.md is untouched without the `no-readme` label, or if a commit
 # message carries AI attribution. Squash merges use the commit messages, so
-# this keeps attribution out of main. The PR description isn't checked: cloud
-# threads append a footer to it that Claude can't remove. Uses only the
+# this keeps attribution out of main. The PR description isn't checked:
+# pr-footer.yml removes the footer cloud threads append. Uses only the
 # runner's own `gh` and `grep`: no checkout, no dependencies.
 on:
   pull_request:

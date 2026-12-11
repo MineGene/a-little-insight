@@ -51,8 +51,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
+      # The wait step above already covers the deploy, so check once.
       - name: Check the live site
         run: node tests/check-live.mjs
-        env:
-          # After a push, give Cloudflare up to 8 minutes to deploy.
-          WAIT_FOR_DEPLOY_ATTEMPTS: ${{ github.event_name == 'push' && '8' || '1' }}

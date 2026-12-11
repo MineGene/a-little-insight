@@ -108,11 +108,7 @@ const dmarc = (await txt(`_dmarc.${DOMAIN}`)).filter((r) => /^v=DMARC1\b/i.test(
 if (dmarc.length !== 1) fail(`Email: expected exactly one DMARC record on _dmarc.${DOMAIN}, found ${dmarc.length}`);
 else if (!/;\s*p=(quarantine|reject)\b/i.test(dmarc[0])) fail(`Email: DMARC policy should be quarantine or reject: "${dmarc[0]}"`);
 const dkim = await resolveCname(`sig1._domainkey.${DOMAIN}`).catch(() => []);
-const icloudDkimHost = "icloudmailadmin.com";
-if (!dkim.some((c) => {
-  const hostname = c.toLowerCase().replace(/\.$/, "");
-  return hostname === icloudDkimHost || hostname.endsWith(`.${icloudDkimHost}`);
-})) fail(`Email: iCloud DKIM record sig1._domainkey.${DOMAIN} is missing`);
+if (!dkim.some((c) => c.endsWith("icloudmailadmin.com"))) fail(`Email: iCloud DKIM record sig1._domainkey.${DOMAIN} is missing`);
 if (!failures.some((f) => f.startsWith("Email:"))) note("Email anti-spoofing records (SPF, DKIM, DMARC) are in place.");
 
 // 5. Domain registration expiry (.au registry), best effort.

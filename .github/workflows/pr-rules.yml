@@ -1,0 +1,46 @@
+name: PR rules
+
+# Runs on every pull request, and again when its labels change.
+# Fails if README.md is untouched without the `no-readme` label, or if a commit
+# message carries AI attribution. Squash merges use the commit messages, so
+# this keeps attribution out of main. Uses only the
+# runner's own `gh` and `grep`: no checkout, no dependencies.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: pr-rules-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-rules:
+    name: pr-rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: README updated, or labelled no-readme
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
+        env:
+          NO_README: ${{ contains(github.event.pull_request.labels.*.name, 'no-readme') }}
+        run: |
+          if [ "$NO_README" = "true" ]; then echo "Labelled no-readme."; exit 0; fi
+          if gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename' | grep -qx 'README.md'; then
+            echo "README.md updated."; exit 0
+          fi
+          echo "::error::Update README.md, or add the no-readme label if it needs no change."
+          exit 1
+      - name: No AI attribution in commit messages
+        run: |
+          pattern='co-authored-by|claude-session|generated with|claude\.ai/code'
+          if gh api "repos/$REPO/pulls/$PR/commits?per_page=100" --jq '.[].commit.message' | grep -iE "$pattern"; then
+            echo "::error::A commit message carries attribution. Reword the commit."; exit 1
+          fi

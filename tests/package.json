@@ -10,9 +10,9 @@
     "test": "npm run static && npm run html && npm run browsers"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.1",
-    "html-validate": "11.21.1"
+    "html-validate": "11.23.0"
   },
   "engines": {
     "node": ">=24"

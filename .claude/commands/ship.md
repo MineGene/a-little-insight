@@ -7,6 +7,6 @@ description: Run the checks, commit, push and open a PR (never merges)
    L=$(gh api repos/{owner}/{repo} --jq .owner.login); I=$(gh api repos/{owner}/{repo} --jq .owner.id)
    git commit --author="$L <$I+$L@users.noreply.github.com>" -m "type: short description"
    ```
-3. `git push -u origin HEAD`, then open the PR titled `type: short description`, filled from `.github/pull_request_template.md` (`gh pr create`, or `gh api` in cloud threads).
+3. `git push -u origin HEAD`, then open the PR titled `type: short description`, filled from `.github/pull_request_template.md` as ready for review, not a draft (`gh pr create`, or `gh api` in cloud threads).
 4. Update README.md if the change affects anything it describes; otherwise add the `no-readme` label (`gh api repos/{owner}/{repo}/issues/<N>/labels -f "labels[]=no-readme"`).
-5. Reply with the PR number, which checks ran, and the Cloudflare preview link once its check appears. Do not merge.
+5. Once CI finishes, reply with the PR number, the check results, and the Cloudflare preview link once its check appears. Do not merge.

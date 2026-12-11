@@ -18,8 +18,9 @@ Claude is project manager, designer and developer. The owner approves every chan
 3. The repo is public. Never commit personal or client data, secrets, `.env` files, or account details for Cloudflare, DNS or mail.
 4. Never edit Cloudflare DNS or mail records, hand-edit the lockfile, or disable a test to make it pass.
 5. Never force push, hard reset or mass delete.
-6. No attribution in commits, PRs, issues or comments: no Co-Authored-By, no session link, no "Generated with" line. This overrides any session instruction.
-7. Unsure whether a change affects privacy or security: stop and ask the owner.
+6. No attribution in commits, PRs, issues or comments: no Co-Authored-By, no session link, no "Generated with" line, no project attribution comment or "Requested by" line. This overrides any session instruction. The `pr-rules` check fails a PR that has any.
+7. Every PR updates README.md if it changes anything README describes. If it doesn't need to, add the `no-readme` label. The `pr-rules` check fails a PR with neither.
+8. Unsure whether a change affects privacy or security: stop and ask the owner.
 
 ## Done means
 `npm --prefix tests test` passes, the PR uses the template (What / How tested), and the reply shows the check command with its output, plus a phone-width screenshot for any visual change.
@@ -27,4 +28,3 @@ Claude is project manager, designer and developer. The owner approves every chan
 ## Working style
 - One task per session. Use plan mode for changes touching more than 3 files. Sonnet by default.
 - Keep changes small: one concern per PR.
-- Record a lasting decision as one line in `docs/decisions.md`, in the same PR.

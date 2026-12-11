@@ -2,7 +2,6 @@
 
 One line each, newest first.
 
-- 2026-12-11: Dependabot runs weekly for both ecosystems, still grouped with a 14-day cooldown. Why: security fixes arrive sooner, and grouping keeps it to one PR per ecosystem.
 - 2026-12-04: Cloudflare AI crawler policy: Training = Disallow, Search and Agents = Allow, Bot Preference Sync on (live robots.txt carries `ai-train=no`). Why: stops AI training use of the site while keeping search and agent access.
 - 2026-12-01: Commits are authored as the owner, set by `/ship`, not as Claude. Why: GitHub adds a `Co-authored-by` line on squash merge for any author who is not the merger, which `attribution` settings do not stop.
 - 2026-12-01: Workers Builds deploys the site from this repo's `main`; Zaraz auto-inject, Email Obfuscation and Server-side Excludes are off. Why: each injects scripts the CSP blocks and the no-third-party-code rule forbids.

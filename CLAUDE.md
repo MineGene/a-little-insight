@@ -9,10 +9,11 @@ Claude is project manager, designer and developer. The owner approves every chan
 - Install (fresh checkout): `npm --prefix tests ci --ignore-scripts --no-audit --no-fund && cd tests && npx playwright install chromium webkit`
 - All checks: `npm --prefix tests test` (or `run static`, `run html`, `run browsers`). They print failures only.
 - After pushing: `gh pr checks <N>`. Only if one fails: `gh run view --log-failed | tail -40`.
+- Cloud threads can't run `gh pr` or other GraphQL commands: use `gh api` (REST), e.g. `gh api repos/{owner}/{repo}/pulls -f title=... -f head=... -f base=main -F draft=true`.
 - `/ship` runs the checks, commits, pushes and opens the PR.
 
 ## Rules
-1. Branch `claude/<topic>`, then a PR. Never push to `main`, merge, or enable auto-merge. A PR is ready only when every check is green.
+1. Branch `claude/<type>-<short-desc>`, then one PR titled `type: short description` (e.g. `fix: booking link`). Never push to `main`, merge, or enable auto-merge. A PR is ready only when every check is green.
 2. No analytics, cookies, trackers, forms, embeds or third-party code. Square links stay redirect-only.
 3. The repo is public. Never commit personal or client data, secrets, `.env` files, or account details for Cloudflare, DNS or mail.
 4. Never edit Cloudflare DNS or mail records, hand-edit the lockfile, or disable a test to make it pass.
@@ -21,7 +22,7 @@ Claude is project manager, designer and developer. The owner approves every chan
 7. Unsure whether a change affects privacy or security: stop and ask the owner.
 
 ## Done means
-`npm --prefix tests test` passes, the PR uses the template (What / How tested), and the reply says which checks ran.
+`npm --prefix tests test` passes, the PR uses the template (What / How tested), and the reply shows the check command with its output, plus a phone-width screenshot for any visual change.
 
 ## Working style
 - One task per session. Use plan mode for changes touching more than 3 files. Sonnet by default.

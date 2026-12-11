@@ -44,4 +44,4 @@ npx playwright install chromium webkit
 npm test
 ```
 
-`checks` (PR) runs the site rules, HTML standards and browser tests (Chromium and WebKit on iPhone, with accessibility checks). `live-site` runs after each change to `main` and every Monday: the live site matches `main`, plus HTTPS, security headers, DNS and expiry dates. `pr-rules` (PR) fails if README.md is unchanged and the PR has no `no-readme` label, or if a commit message carries AI attribution. `pr-footer` removes the footer Claude's cloud threads add to PR descriptions. Instructions for Claude are in [.claude/CLAUDE.md](.claude/CLAUDE.md).
+`checks` (PR) runs the site rules, HTML standards and browser tests (Chromium and WebKit on iPhone, with accessibility checks). `live-site` runs after each change to `main` and every Monday: the live site matches `main`, plus HTTPS, security headers, DNS and expiry dates. `pr-rules` (PR) fails if README.md is unchanged and the PR has no `no-readme` label, or if a commit message carries AI attribution. Instructions for Claude are in [.claude/CLAUDE.md](.claude/CLAUDE.md).

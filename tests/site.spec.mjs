@@ -61,7 +61,7 @@ test("all images load", async ({ page }) => {
 test("main content is visible and readable", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/A Little Insight\s+by Bec/);
-  for (const name of ["About Bec", "Written readings", "Phone readings", "Questions", "Book a reading"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
+  for (const name of ["About Bec", "Mini readings", "Phone readings", "Questions", "Book a reading"]) await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
   // Heading must not be hidden behind the hero photo.
   const h1 = await page.getByRole("heading", { level: 1 }).boundingBox();
   expect(h1.width).toBeGreaterThan(50);
@@ -88,7 +88,7 @@ test("menu links reach their sections", async ({ page }) => {
   // Every menu link must exist (a renamed section fails here rather than being skipped).
   const nav = page.locator(".site-header nav a");
   const targets = await nav.evaluateAll((as) => as.map((a) => [a.textContent.trim(), a.getAttribute("href")]));
-  expect(targets.map(([name]) => name)).toEqual(["About", "Written", "Phone", "Questions", "Book"]);
+  expect(targets.map(([name]) => name)).toEqual(["About", "Mini", "Phone", "Questions", "Book"]);
   for (const [name, href] of targets) {
     const a = page.locator(".site-header nav").getByRole("link", { name, exact: true });
     if (!(await a.isVisible())) continue; // very small phones show only Book
